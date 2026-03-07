@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad-Reza Keshavarzi | Portfolio</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* Custom animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Ensure hiding works smoothly */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 flex flex-col min-h-screen">
+
+    <!-- NAVIGATION -->
+    <div id="nav-container"></div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="main-content" class="flex-grow">
+        <!-- Content injected by JS -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-sm">
+                © <span id="current-year"></span> Mohammad-Reza Keshavarzi. All rights reserved.
+            </p>
+            <p class="text-xs mt-2 text-slate-500">
+                Engineered for performance. Built with HTML, Tailwind CSS & Vanilla JS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- APPLICATION LOGIC & DATA -->
+    <script>
+        // Set copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ==========================================
+        // DATA: EDIT YOUR INFORMATION HERE
+        // ==========================================
+        const PERSONAL_INFO = {
+            name: "Mohammad-Reza Keshavarzi",
+            title: "Engineering Science Candidate | U of T",
+            tagline: "— Advancing the future of aerospace technology.",
+            about: "Passionate engineer dedicated to advancing aerospace technology. As an Engineering Science candidate for the University of Toronto, I leverage a foundation in complex, analytical problem-solving to thrive in both independent and multi-disciplinary environments. I focus on translating theoretical rigor into exceptional applications that solve the industry's toughest challenges. My skills are ready to contribute to high-stakes environments where innovation meets execution.",
+            email: "mohammadkeshavarzi709@gmail.com",
+            github: "https://github.com/mohammadkeshavarzi709-gif" // Update with your actual GitHub link
+        };
+
+        const SKILLS = [
+            {
+                category: "Systems & Languages",
+                icon: '<i class="ph ph-cpu text-blue-600 text-2xl mb-2"></i>',
+                items: [
+                    { name: "Java", desc: "Extensive experience in object-oriented programming, including developing 3D game engines from scratch." },
+                    { name: "Arduino C++", desc: "Proficient in firmware development for autonomous robotics and RC flight systems." }
+                ]
+            },
+            {
+                category: "Engineering Design (CAD/CAM)",
+                icon: '<i class="ph ph-pen-nib text-blue-600 text-2xl mb-2"></i>',
+                items: [
+                    { name: "Autodesk Fusion 360", desc: "Experienced in 3D modeling, mechanical assemblies, and designing for additive manufacturing (3D printing). Utilized these tools to design parts in robotics and personal projects." }
+                ]
+            },
+            {
+                category: "Media & Computation",
+                icon: '<i class="ph ph-code text-blue-600 text-2xl mb-2"></i>',
+                items: [
+                    { name: "Creative & Corporate Suites", desc: "Proficient in Adobe Creative Cloud (Video/Photo) and Microsoft Office Suite (Word, Excel, Outlook). Very familiar with these programs in corporate environments." }
+                ]
+            }
+        ];
+
+        const ACADEMICS = {
+            program: "Engineering Science Candidate | University of Toronto",
+            programDesc: "Selected for the prestigious foundational program with an intended focus in Aerospace Engineering. Future Bachelor of Applied Science (BASc).",
+            highlights: [
+                "Impeccable learning skills with a 97% average in Grade 11 and 97.5% average in Grade 12 across AP Physics, AP English, Chemistry, and Advanced Functions.",
+                "Waterloo Sir Isaac Newton Physics Exam: Certificate of Distinction.",
+                "Four-time Certificate of Merit recipient (Science, French, History, Biology) and constant Honor Roll status."
+            ]
+        };
+
+        const LANGUAGES = [
+            { name: "English", proficiency: "Native Proficiency" },
+            { name: "Farsi", proficiency: "Native Proficiency (Spoken)" },
+            { name: "French", proficiency: "Intermediate Proficiency (Written & Spoken)" }
+        ];
+
+        // ==========================================
+        // PROJECTS & MEDIA 
+        // Swap the 'url' strings below with your direct .mp4 and .jpg links!
+        // ==========================================
+        const PROJECTS = [
+            {
+                id: 1,
+                title: "McMaster Sumobot (Robotics)",
+                date: "October 2024 - January 2025",
+                hook: "Led a robotics team to 1st place at the McMaster Sumobot Competition, mentoring peers to defeat university-level teams.",
+                image: 'media/Sumobot.jpg',
+                sections: [
+                    {
+                        title: "The Challenge",
+                        items: [{ text: "Build a robot that can autonomously push another robot out of a ring using only basic sensors. Stay within the size limit while maintaining optimal weight distribution." }]
+                    },
+                    {
+                        title: "The Tech",
+                        items: [
+                            { label: "Custom ESP32 PCB", text: "Implemented and soldered a custom PCB to ensure clean connections and minimize points of failure. Programmed the ‘search and destroy’ logic in Arduino (C++) and experimented with various search algorithms." },
+                            { label: "Advanced Algorithms", text: "Implemented random search algorithms to increase the chances of ambushing the opponent while conserving speed." },
+                            { label: "Line Sensors", text: "Integrated line sensor arrays to detect the edge of the ring and prevent the robot from driving out of bounds." }
+                        ]
+                    },
+                    {
+                        title: "The Win",
+                        items: [{ label: "Victory", text: "Secured 1st place by prioritizing reliability and intelligence over brute force. While other robots relied on simple circling algorithms that often left them paralyzed, our robot actively sought out and neutralized targets with consistent efficiency." }]
+                    },
+                    {
+                        title: "Leadership",
+                        items: [
+                            { label: "Mentorship & Management", text: "Dedicated significant time to debugging another team’s code while ensuring every group member felt included and understood key object-oriented programming concepts in C++." },
+                            { label: "Effective Advertisement + Outcome", text: "Promoted our victory during the school’s club fair by demonstrating that students of any skill level can contribute to the team’s success. Attracted 20+ new members to the following season." }
+                        ]
+                    },
+                    {
+                        title: "Lessons Learned",
+                        items: [
+                            { label: "Problem", text: "The robot struggled during direct, brute-force engagements." },
+                            { label: "Solution", text: "Optimized momentum by completely redesigning the firmware logic and reducing overcorrections in the trajectory." },
+                            { label: "Problem", text: "Limited detection range caused tracking failures when opponents left the sensor field." },
+                            { label: "Solution", text: "Upgraded to HC-SR04 ultrasonic sensors for new bots, extending detection range up to 140 cm with minimal impact on algorithmic cycle speed." }
+                        ]
+                    }
+                ],
+                technologies: ["Custom ESP32 PCB", "Arduino (C++)", "Algorithms", "Line Sensors", "HC-SR04"],
+                media: [
+                    { type: 'image', src: 'media/Sumobot.jpg', alt: 'Sumobot Action Shot' },
+                    { type: 'image', src: 'media/SumoWall.jpg', alt: 'Sumobot Award Shot' }
+                ]
+            },
+            {
+                id: 2,
+                title: "Sabre Tiger Mark I (Scratch Designed 3-Channel RC Airplane)",
+                date: "May 2025 - June 2025",
+                hook: "Engineered an RC plane from the ground up, integrating aerodynamics, propulsion, and structural integrity.",
+                sections: [
+                    {
+                        title: "The Challenge",
+                        items: [{ text: "Design a functional RC airplane from the ground up in one month while working within in-class material and resource limitations." }]
+                    },
+                    {
+                        title: "The Tech",
+                        items: [
+                            { label: "Airframe Design", text: "Developed and iterated airframe concepts in Autodesk Fusion360, completing two major redesigns before finalizing the design." },
+                            { label: "Construction", text: "Built the airframe from lightweight expanded polystyrene (EPS) foam and created flexible joints using hot glue to accommodate the stiff materials." },
+                            { label: "Microcontroller Programming", text: "Programmed the ESP32 microcontroller using Arduino (C++) and experimented with an autopilot failsafe to activate in case of connection loss." },
+                            { label: "Remote Control", text: "Integrated the Blynk IoT application to control the plane wirelessly from a mobile device." },
+                            { label: "Control Surfaces", text: "Used microservos to manipulate the plane's control surfaces during flight." },
+                            { label: "Power System", text: "Wired a 15C 2S lithium battery pack to power the A2212/13T brushless motor." }
+                        ]
+                    },
+                    {
+                        title: "The Win",
+                        items: [
+                            { label: "Successful Engineering Iteration", text: "Completed my first full engineering cycle from concept to final product, fulfilling a childhood dream of building a functional aircraft." },
+                            { label: "Functional Final Product", text: "Delivered a trainer-style RC airplane capable of flight, unfortunately, without a sufficiently large propeller to harness the brushless motor's torque. (Flight becomes possible at approximately v ≈ 17.3 km/h or 4.8 m/s based on lift equation calculations.)" }
+                        ]
+                    },
+                    {
+                        title: "Lift Equation Calculations",
+                        items: [
+                            { text: "L = C_L * (1/2) * p * v² * A  (L = Fg for flight)" },
+                            { text: "m = 0.400 kg (mass of plane)" },
+                            { text: "g = 9.81 m/s² (acceleration due to gravity)" },
+                            { text: "ρ = 1.15 kg/m³ (air density in Toronto)" },
+                            { text: "S = 0.1805 m² (wing planform + fuselage underside area)" },
+                            { text: "C_L = 2πsinθ (lift coefficient formula)" },
+                            { text: "θ = 15° (angle of attack)" }
+                        ]
+                    },
+                    {
+                        title: "Lessons Learned",
+                        items: [
+                            { label: "Problem", text: "A 2S lithium battery could not sustain flight with an enclosed fuselage and full airfoil wings." },
+                            { label: "Solution", text: "Switched to an open cross-plate fuselage with a flat wing design." },
+                            { label: "Secondary Benefits", text: "Drastically reduced weight, enabling flight at much slower speeds, while increasing wing planform area and improving horizontal stabilization." },
+                            { label: "Problem", text: "School network restrictions blocked wireless connectivity with the ESP32." },
+                            { label: "Solution", text: "Switched to a cellular hotspot network." },
+                            { label: "Secondary Benefits & Drawbacks", text: "Enabled connectivity anywhere, but reduced operational range." },
+                            { label: "Problem", text: "The unregulated 5V+ output from the ESC's battery eliminator circuit dipped under motor load." },
+                            { label: "Solution", text: "Powered the ESP32 with a separate battery circuit." },
+                            { label: "Future Solution", text: "Plan to add a 20V 1000μF electrolytic capacitor to store energy and compensate for sudden current dips when the motor draws power." },
+                            { label: "Secondary Benefits", text: "Eliminating the 4 AA batteries further reduces overall weight." }
+                        ]
+                    }
+                ],
+                technologies: ["Autodesk Fusion360", "Arduino (C++)", "ESP32", "Blynk IoT", "Brushless Motor"],
+                links: [
+                    { label: "Sabre Tiger Tech Report", url: "https://docs.google.com/document/d/10mjxNSX1ystR4OODXDODiJb3i7QXSpvc/edit?usp=sharing&ouid=111407515751447943035&rtpof=true&sd=true" }
+                ],
+                media: [
+                    { type: 'video', src: 'media/Plane.mp4', alt: 'Sabre Tiger Video' },
+                    { type: 'image', src: 'media/SabreTigerDrawing.jpg', alt: 'Sabre Tiger Airframe' },
+                    { type: 'image', src: 'media/SidePlane.jpg', alt: 'Sabre Tiger Side' }
+                ]
+            },
+            {
+                id: 3,
+                title: "3D Game Engine With Linear Algebra",
+                date: "November 2024 - January 2025",
+                hook: "Built a functional 3D game environment entirely in Java, applying linear algebra and OOP principles.",
+                sections: [
+                    {
+                        title: "The Challenge",
+                        items: [{ text: "Built a functional 3D game environment from scratch using Java. Instead of relying on a pre-built game engine, I focused on understanding the underlying mechanics of 3D rendering, coordinate systems, and object-oriented structure." }]
+                    },
+                    {
+                        title: "The Process",
+                        items: [
+                            { label: "Language & Framework", text: "Built entirely in Java, using standard libraries to manage the game loop, window rendering, and input handling." },
+                            { label: "Core Engine Logic", text: "Developed the architecture to handle 3D object translation, rotation, and scaling." },
+                            { label: "Mathematics", text: "Applied linear algebra concepts to manage 3D space, focusing on how vectors and matrices dictate object position and orientation." },
+                            { label: "Asset Integration", text:"Programmed the logic to load and render 3D assets, ensuring geometries interacted correctly with the engine's coordinate system."}
+                        ]
+                    },
+                    {
+                        title: "The Outcome",
+                        items: [
+                            { label: "Functional Custom Engine", text: "Successfully created a playable 3D environment, proving the viability of a self-built engine." },
+                            { label: "Demonstrated Technical Skill", text: "Translated complex mathematical theory into functional code and confirmed proficiency in high-level object-oriented programming." }
+                        ]
+                    },
+                    {
+                        title: "Lessons Learned",
+                        items: [
+                            { label: "Problem", text: "Early iterations suffered significant lag when rendering multiple 3D objects simultaneously." },
+                            { label: "Solution", text: "Optimized the rendering loop and scaled from a lower resolution to save CPU power. Future iterations will implement multi-threading to utilize the entire CPU for rendering." },
+                            { label: "Problem", text: "Initially struggled with the correct order of transformation and rasterization." },
+                            { label: "Solution", text: "Researched and implemented a solution to avoid visual artifacts from incorrect rendering sequences." },
+                            { label: "Problem", text: "Code became difficult to manage as the engine grew." },
+                            { label: "Solution", text: "Refactored the engine using OOP (object-oriented programming) principles, separating rendering, polygon data, and input logic into distinct classes and packages." }
+                        ]
+                    }
+                ],
+                technologies: ["Java", "Linear Algebra", "3D Rendering", "OOP"],
+                media: [
+                    { type: 'video', src: 'media/3DGame.mp4', alt: '3D Game Engine Video' },
+                    { type: 'image', src: 'media/LinAlg.gif', alt: 'abstractImage' },
+                    { type: 'image', src: 'media/Code.png?auto=format&fit=crop&q=80&w=800', alt: 'code' }
+                ]
+            } 
+        ];
+
+        const LEADERSHIP_HOOKS = [
+            {
+                id: 1,
+                title: "Student Governance & Public Speaking",
+                hook: "Served as Grade 12 Senator for 300+ students; bridging the gap between student needs and administration through persuasive advocacy.",
+                image: "media/Poster.png?auto=format&fit=crop&q=80&w=800"
+            },
+            {
+                id: 2,
+                title: "Medical Administration & Operational Support",
+                hook: "Managed operational workflows and patient data within a high-volume clinical environment. Focused on maintaining 100% data integrity and adhering to strict regulatory privacy frameworks.",
+                image: "media/MedicalClinic.jpg"
+            }
+        ];
+
+/*The Execution:
+*/
+
+        const LEADERSHIP_COMMUNITY = [
+            {
+                id: 1,
+                role: "Receptionist",
+                organization: "Family in Motion Medical Clinic",
+                date: "July 2024 - Sept 2024; July 2025 - Sept 2025",
+                description: `
+<strong>The Role:</strong>
+Provided operational and administrative support in a high-volume clinical environment during the summers of 2024 and 2025. Focused on navigating fast-paced professional workflows, patient data management, and maintaining medical record integrity.
+
+<strong>The Execution:</strong>
+• <strong>Information Management:</strong> Administered sensitive patient records using TelusHealth PS Suite EMR, ensuring data was organized and accessible for medical staff.
+• <strong>Clinical Support:</strong> Performed preliminary patient documentation, including accurate height and weight measurements, to assist in initial clinical consultations.
+• <strong>Multilingual Communication:</strong> Acted as the primary point of contact for patient inquiries, using multiple languages to provide clarity and empathy to a diverse demographic.
+• <strong>Operational Efficiency:</strong> Streamlined the intake process to reduce wait times and ensure smooth transitions between waiting areas and practitioner offices.
+• <strong>Regulatory Compliance:</strong> Adhered to strict healthcare privacy guidelines (PHIPA) to ensure patient confidentiality and legal security of clinical data.
+
+<strong>Outcome & Impact:</strong>
+• <strong>System Reliability:</strong> Maintained a 100% accuracy rate in data entry, preventing scheduling conflicts and ensuring physicians had correct medical histories.
+• <strong>Patient Satisfaction:</strong> Significantly improved office flow and patient peace of mind by resolving complex inquiries and coordinating closely with the medical team.`
+            },
+            {
+                id: 2,
+                role: "Student Government Representative and Leader",
+                organization: "Thornhill Secondary School (Student Governance and Debate)",
+                date: "",
+                description: `
+<strong>The Role:</strong>
+Served as a student government representative and leader in public speaking and debate. Focused on advocating for student interests, managing events, and teaching persuasive communication in competitive environments.
+
+<strong>Governance & Influence:</strong>
+• <strong>Student Advocacy:</strong> Represented the Grade 12 body in student council meetings, ensuring student concerns regarding school policies were addressed with clarity and professionalism.
+• <strong>Organizational Logistics:</strong> Coordinated across groups to streamline club activities, managing teacher supervision for school-wide initiatives.
+• <strong>Club Outreach:</strong> Played a pivotal role in promoting extracurricular engagement, contributing to multiple clubs as an executive and exemplary member.
+
+<strong>Public Speaking & Debate:</strong>
+• <strong>Competitive Debate:</strong> Competed in the Ontario Student Debating Union's British Parliamentary Debate Competition, developing the ability to process information rapidly and construct logical arguments under strict time constraints.
+• <strong>Complex Communication:</strong> Specialized in distilling nuanced topics into accessible, persuasive presentations—a skill now applied to explaining technical concepts to diverse audiences.
+• <strong>Mentorship:</strong> Provided feedback and coaching to junior debaters, helping them refine their rhetoric and argumentation skills.
+
+<strong>Key Outcomes:</strong>
+• <strong>Impact:</strong> Successfully advocated for the Thornhill Secondary School Debate Club, significantly boosting membership through creative outreach and targeted advertisements.
+• <strong>Growth:</strong> Developed a diplomatic approach to problem-solving, learning to find common ground between conflicting approaches and utilizing alternate perspectives to address complex challenges.`
+            },
+            {
+                id: 3,
+                role: "House Captain & Keynote Speaker",
+                organization: "Thornhill Secondary School (Prefect League & Open House)",
+                date: "",
+                description: `
+<strong>The Role:</strong>
+Served as a student leader within the school community, focusing on large-scale event coordination and representing the student body to prospective families and staff.
+
+<strong>Thornhill S.S. Prefect League:</strong>
+• <strong>House Captain:</strong> Appointed in recognition of leadership within the Prefect League to oversee student initiatives.
+• <strong>Event Coordination:</strong> Coordinated major events, including Graduation, Movie Nights, and Parents’ Nights, ensuring successful execution and student engagement.
+
+<strong>Open House Keynote Speaker:</strong>
+• <strong>Academic Representation:</strong> Personally selected by staff to deliver a speech representing academic excellence to the school community.
+• <strong>Departmental Support:</strong> Represented the Technology Department by answering questions and providing guidance to prospective families during open house events.
+
+<strong>Key Outcomes:</strong>
+• <strong>Leadership Impact:</strong> Successfully managed high-profile school events and served as a primary point of contact for the Technology Department, bridging the gap between staff and prospective students.`
+            },
+            {
+                id: 4,
+                role: "Music & Arts",
+                organization: "Thornhill Secondary School, Humber College, Independant Pursuits",
+                date: "",
+                description:`
+<strong>Music & Fine Arts:</strong>
+• <strong>Royal Conservatory of Music:</strong> Earned First Class Honors in Grade 8 Practical Piano and First Class Honors with Distinction in Grade 8 Music Theory, representing eight years of dedicated study.
+• <strong>Ceremonial Performance:</strong> Proposed and performed a diverse repertoire (Classical and J-Pop) for the 2025 Graduation, Spring Concert, and Junior Awards.
+• <strong>Solo Composition:</strong> Awarded the 2019 George Durning Award for piano solo composition at the New Glasgow Music Festival.
+
+<strong>Media & Technical Arts:</strong>
+• <strong>TV & Video Production:</strong> Achieved 3rd place at the 2025 York Region Skills Competition; led editing for official school promotional videos.`
+            },
+            {
+                id: 5,
+                role: "Academic Distinctions",
+                organization: "Thornhill Secondary School, University of Waterloo",
+                date: "",
+                description:`
+<strong>Academic Distinctions & Mentorship:</strong>
+• <strong>Waterloo SIN Physics Exam:</strong> Earned a Certificate of Distinction in the 2025 Sir Isaac Newton Physics Exam, placing 5th among contestants at Thornhill Secondary School.
+• <strong>Peer Tutoring:</strong> Tutored Persian ESL students in Farsi, translating complex Math and Science concepts to raise a student’s grade from the low 70s to high 80s.`
+            },
+            {
+                id: 6,
+                role: "Athletics & Personal Discipline",
+                organization: "Thornhill Secondary School & Independant Pursuits",
+                date: "",
+                description:`
+<strong>Athletics & Personal Discipline:</strong>
+• <strong>Personal Fitness:</strong> Maintained a dedicated regimen of running and weightlifting since age 12, fostering discipline and time-management skills alongside a rigorous academic workload.
+• <strong>Senior Badminton Team:</strong> Competed in a full season of tournament play, focusing on doubles strategy, on-court communication, and sportsmanship.
+• <strong>Volleyball Intramurals:</strong> Participated in team-based athletics to build self-confidence and strengthen social networks through shared fitness goals.`
+            },   
+        ];
+
+        // ==========================================
+        // APP STATE & ROUTING LOGIC
+        // ==========================================
+        
+        let currentPage = 'home';
+        let isMenuOpen = false;
+
+        const pages = [
+            { id: 'home', label: 'Home' },
+            { id: 'projects', label: 'Projects' },
+            { id: 'leadership', label: 'Leadership & Community' },
+            { id: 'contact', label: 'Contact' },
+            { id: 'resume', label: 'Resume' }
+        ];
+
+        function renderNav() {
+    const navHtml = `
+        <div class="fixed top-6 w-full flex justify-center z-50 px-4 pointer-events-none">
+            <nav class="bg-white/80 backdrop-blur-md border border-slate-200/50 shadow-lg rounded-full pointer-events-auto transition-all duration-300">
+                <div class="flex items-center px-2 py-2 sm:px-4 sm:py-2 gap-1 sm:gap-2">
+                    
+                    <div class="flex-shrink-0 cursor-pointer flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full font-bold text-xs shadow-md mr-2" onclick="navigateTo('home')">
+                        MRK
+                    </div>
+                    
+                    ${pages.map(page => `
+                        <button
+                          onclick="navigateTo('${page.id}')"
+                          class="px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                            currentPage === page.id 
+                            ? 'bg-blue-600 text-white shadow-md' 
+                            : 'text-slate-600 hover:bg-slate-100 hover:text-blue-600'
+                          }"
+                        >
+                          ${page.label === 'Leadership & Community' ? 'Leadership' : page.label}
+                        </button>
+                    `).join('')}
+                </div>
+            </nav>
+        </div>
+    `;
+    document.getElementById('nav-container').innerHTML = navHtml;
+}
+
+        function toggleMobileMenu() {
+            isMenuOpen = !isMenuOpen;
+            renderNav();
+        }
+
+        function navigateTo(pageId) {
+            currentPage = pageId;
+            isMenuOpen = false;
+            window.scrollTo(0, 0);
+            renderNav();
+            renderContent();
+        }
+
+        // ==========================================
+        // PAGE RENDERING FUNCTIONS
+        // ==========================================
+
+        function renderHome() {
+            return `
+            <div class="fade-in">
+                <section class="relative min-h-[85vh] flex items-center overflow-hidden bg-slate-900">
+                    
+                    <div class="absolute inset-0 z-0">
+                        <img 
+                            src="media/Gears.jpg" 
+                            alt="Background" 
+                            class="w-full h-full object-cover opacity-50"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent"></div>
+                    </div>
+
+                    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                        <div class="max-w-3xl">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-4 drop-shadow-md">
+                                ${PERSONAL_INFO.name}
+                            </h1>
+                            <h2 class="text-xl sm:text-2xl font-semibold text-blue-400 mb-6 drop-shadow">
+                                ${PERSONAL_INFO.title}
+                            </h2>
+                            <p class="text-lg sm:text-xl text-slate-200 mb-8 leading-relaxed">
+                                ${PERSONAL_INFO.about}
+                            </p>
+                            </div>
+                    </div>
+                </section>
+
+                <!-- SKILLS & ACADEMICS -->
+                <section class="bg-white py-20 border-t border-slate-200">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                            
+                            <!-- Left Col -->
+                            <div>
+                                <div class="flex items-center gap-3 mb-8">
+                                    <i class="ph ph-book-open text-blue-600 text-[28px]"></i>
+                                    <h2 class="text-3xl font-bold text-slate-900">Academic Foundations</h2>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-8">
+                                    <div class="mb-6">
+                                        <h3 class="text-xl font-bold text-slate-900 mb-2">${ACADEMICS.program}</h3>
+                                        <p class="text-slate-600 text-sm leading-relaxed">${ACADEMICS.programDesc}</p>
+                                    </div>
+                                    <div class="space-y-4">
+                                        ${ACADEMICS.highlights.map(highlight => `
+                                            <div class="flex items-start gap-3">
+                                                <i class="ph ph-medal text-blue-600 mt-0.5 shrink-0 text-[18px]"></i>
+                                                <p class="text-slate-700 text-sm leading-relaxed">${highlight}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Col -->
+                            <div>
+                                <div class="flex items-center gap-3 mb-8">
+                                    <i class="ph ph-code text-blue-600 text-[28px]"></i>
+                                    <h2 class="text-3xl font-bold text-slate-900">Technical Proficiencies</h2>
+                                </div>
+                                <div class="space-y-6">
+                                    ${SKILLS.map(skill => `
+                                        <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                                            ${skill.icon}
+                                            <h3 class="text-lg font-bold text-slate-900 mb-4">${skill.category}</h3>
+                                            <div class="space-y-4">
+                                                ${skill.items.map(item => `
+                                                    <div>
+                                                        <span class="font-semibold text-slate-800 text-sm">${item.name}: </span>
+                                                        <span class="text-slate-600 text-sm">${item.desc}</span>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                    
+                                    <!-- Languages -->
+                                    <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+                                        <i class="ph ph-globe text-blue-600 text-2xl mb-2"></i>
+                                        <h3 class="text-lg font-bold text-slate-900 mb-4">Multilinguality</h3>
+                                        <ul class="space-y-2">
+                                            ${LANGUAGES.map(lang => `
+                                                <li class="text-sm">
+                                                    <span class="font-semibold text-slate-800">${lang.name}: </span>
+                                                    <span class="text-slate-600">${lang.proficiency}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROJECTS HOOKS -->
+                <section class="bg-slate-50 py-20 border-t border-slate-200">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-end mb-10">
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i class="ph ph-briefcase text-blue-600 text-[28px]"></i>
+                                    <h2 class="text-3xl font-bold text-slate-900">Featured Projects</h2>
+                                </div>
+                                <p class="text-slate-600">A brief look at my recent engineering work.</p>
+                            </div>
+                            <button onclick="navigateTo('projects')" class="hidden sm:flex items-center text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                                View Full Details <i class="ph ph-caret-right text-xl ml-1"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            ${PROJECTS.map(project => {
+                                const coverMedia = project.media.find(m => m.type === 'image');
+                                const imgHtml = coverMedia 
+                                    ? `<div class="h-48 overflow-hidden bg-slate-100"><img src="${coverMedia.src}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>` 
+                                    : '';
+                                return `
+                                <div class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow overflow-hidden group">
+                                    ${imgHtml}
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <h3 class="text-xl font-bold text-slate-900 mb-2">${project.title}</h3>
+                                        <p class="text-sm font-medium text-blue-600 mb-4">${project.date}</p>
+                                        <p class="text-slate-600 mb-6 flex-grow text-sm leading-relaxed">${project.hook}</p>
+                                        <button onclick="navigateTo('projects')" class="mt-auto w-full py-2 bg-slate-50 text-blue-600 font-medium border border-slate-200 rounded-md hover:bg-slate-100 transition-colors flex justify-center items-center gap-2">
+                                            Read Breakdown
+                                        </button>
+                                    </div>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LEADERSHIP HOOKS -->
+                <section class="bg-white py-20 border-t border-slate-200">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex justify-between items-end mb-10">
+                            <div>
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i class="ph ph-users text-blue-600 text-[28px]"></i>
+                                    <h2 class="text-3xl font-bold text-slate-900">Leadership Highlights</h2>
+                                </div>
+                                <p class="text-slate-600">Key roles guiding teams and managing critical operations.</p>
+                            </div>
+                            <button onclick="navigateTo('leadership')" class="hidden sm:flex items-center text-blue-600 font-medium hover:text-blue-800 transition-colors">
+                                View Full History <i class="ph ph-caret-right text-xl ml-1"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            ${LEADERSHIP_HOOKS.map(item => `
+                                <div class="bg-slate-50 rounded-xl border border-slate-200 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow overflow-hidden group">
+                                    <div class="h-56 overflow-hidden bg-slate-100">
+                                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                                    </div>
+                                    <div class="p-6 flex flex-col flex-grow">
+                                        <h3 class="text-xl font-bold text-slate-900 mb-4">${item.title}</h3>
+                                        <p class="text-slate-600 mb-6 flex-grow text-sm leading-relaxed">${item.hook}</p>
+                                        <button onclick="navigateTo('leadership')" class="mt-auto w-full py-2 bg-white text-blue-600 font-medium border border-slate-200 rounded-md hover:bg-slate-50 transition-colors flex justify-center items-center gap-2">
+                                            Read More
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </section>
+            </div>
+            `;
+        }
+
+        function renderProjects() {
+            return `
+            <div class="fade-in py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12 border-b border-slate-200 pb-8">
+                    <h1 class="text-4xl font-extrabold text-slate-900 mb-4">Detailed Project Breakdowns</h1>
+                    <p class="text-lg text-slate-600 max-w-3xl">In-depth technical explanations, challenges faced, and lessons learned during my engineering cycles.</p>
+                </div>
+
+                <div class="space-y-20">
+                    ${PROJECTS.map(project => `
+                        <div class="bg-white rounded-2xl p-6 md:p-10 border border-slate-200 shadow-sm">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-baseline mb-8 border-b border-slate-100 pb-6">
+                                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 leading-tight mb-3 sm:mb-0 pr-4">${project.title}</h2>
+                                <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full shrink-0">${project.date}</span>
+                            </div>
+                            
+                            <div class="flex flex-col lg:flex-row gap-10">
+                                <!-- Text Breakdown Column -->
+                                <div class="lg:w-2/3">
+                                    <div class="space-y-8 mb-10">
+                                        ${project.sections.map(section => `
+                                            <div>
+                                                <h3 class="text-lg font-bold text-slate-900 mb-3 border-l-4 border-blue-600 pl-3">${section.title}</h3>
+                                                <ul class="list-disc pl-5 space-y-2.5 text-slate-700 text-sm md:text-base leading-relaxed">
+                                                    ${section.items.map(item => `
+                                                        <li>
+                                                            ${item.label ? `<strong class="text-slate-900">${item.label}: </strong>` : ''}
+                                                            ${item.text}
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+
+                                    <div class="mb-8">
+                                        <h4 class="text-sm font-bold text-slate-900 mb-3 uppercase tracking-wider">Technologies & Tools</h4>
+                                        <div class="flex flex-wrap gap-2">
+                                            ${project.technologies.map(tech => `
+                                                <span class="px-3 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-full border border-slate-200">${tech}</span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    ${project.links && project.links.length > 0 ? `
+                                        <div class="pt-6 border-t border-slate-100">
+                                            <h4 class="text-sm font-bold text-slate-900 mb-4 uppercase tracking-wider">Reference Links & Resources</h4>
+                                            <div class="flex flex-col gap-3">
+                                                ${project.links.map(link => `
+                                                    <a href="${link.url}" target="_blank" class="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors bg-blue-50/50 hover:bg-blue-50 p-3 rounded-lg border border-blue-100 w-fit">
+                                                        <i class="ph ph-arrow-square-out text-base"></i> ${link.label}
+                                                    </a>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+
+                                <!-- Media Column -->
+                                <div class="lg:w-1/3 space-y-6">
+                                    ${project.media ? project.media.map(m => `
+                                        <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center relative group">
+                                            ${m.type === 'video' 
+                                                ? `<video src="${m.src}" autoplay loop muted playsinline class="w-full h-auto object-cover"></video>` 
+                                                : `<img src="${m.src}" alt="${m.alt}" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500" />`
+                                            }
+                                            <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none p-4 text-center">
+                                                <span class="text-white text-sm font-medium">${m.alt}</span>
+                                            </div>
+                                        </div>
+                                    `).join('') : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+            `;
+        }
+
+        function renderLeadership() {
+            return `
+            <div class="fade-in py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-16 border-b border-slate-200 pb-10">
+                    <h1 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Leadership & Community</h1>
+                    <p class="text-lg text-slate-600 max-w-3xl">Roles in student governance, clinical administration, mentorship, and community development.</p>
+                </div>
+
+                <div class="space-y-12">
+                    ${LEADERSHIP_COMMUNITY.map((item) => `
+                        <div class="group relative grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 md:gap-12">
+                            
+                            <div class="flex md:block items-center gap-3">
+                                <span class="text-sm font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full md:bg-transparent md:px-0 md:py-0">
+                                    ${item.date}
+                                </span>
+                                <div class="hidden md:block h-px w-full bg-slate-200 mt-4 group-hover:bg-blue-300 transition-colors"></div>
+                            </div>
+
+                            <div class="bg-white p-6 md:p-10 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-100 transition-all duration-300">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-6 gap-2">
+                                    <div>
+                                        <h3 class="text-2xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
+                                            ${item.role}
+                                        </h3>
+                                        <div class="flex items-center gap-2 mt-2 text-slate-600 font-medium">
+                                            <i class="ph ph-buildings text-blue-500"></i>
+                                            ${item.organization}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="text-slate-700 leading-relaxed text-base space-y-4">
+                                    <div class="whitespace-pre-wrap">${item.description}</div>
+                                </div>
+
+                                ${item.tags ? `
+                                    <div class="mt-8 flex flex-wrap gap-2">
+                                        ${item.tags.map(tag => `
+                                            <span class="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md">#${tag}</span>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="mt-20 bg-slate-900 rounded-3xl p-8 md:p-12 text-center text-white overflow-hidden relative">
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold mb-4">Interested in collaboration?</h3>
+                        <p class="text-slate-400 mb-8 max-w-xl mx-auto">I am always looking for new opportunities to contribute to student governance and clinical innovation.</p>
+                        <button onclick="navigateTo('contact')" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                            Contact Me
+                        </button>
+                    </div>
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+            `;
+        }
+
+        function renderContact() {
+            return `
+            <div class="fade-in min-h-[70vh] flex items-center justify-center py-20">
+                <div class="max-w-2xl mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-extrabold text-slate-900 mb-6">Get In Touch</h1>
+                    <p class="text-lg text-slate-600 mb-12">
+                        I am currently open to new opportunities and networking. Whether you have a question, a project proposition, or just want to connect, I'll try my best to get back to you!
+                    </p>
+                    
+                    <button id="copy-btn" onclick="copyEmail()" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:text-lg transition-colors shadow-sm w-full sm:w-auto">
+                        <i class="ph ph-copy mr-3 text-2xl" id="copy-icon"></i>
+                        <span id="copy-text">Copy Email Address</span>
+                    </button>
+
+                    <div class="mt-12 pt-12 border-t border-slate-200">
+                        <p class="text-slate-500 mb-6">You can also find my code repositories on GitHub:</p>
+                        <a href="${PERSONAL_INFO.github}" target="_blank" class="inline-flex items-center justify-center gap-3 p-4 border border-slate-200 rounded-lg hover:border-slate-900 hover:bg-slate-50 transition-all text-slate-700 font-medium">
+                            <i class="ph ph-github-logo text-2xl"></i>
+                            View GitHub Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+            `;
+        }
+        function renderResume() {
+    // URL to your PDF file (e.g., 'media/Mohammad_Reza_Keshavarzi_Resume.pdf')
+    const resumeUrl = 'media/Mohammad-RezaKResume.pdf';
+
+    return `
+    <div class="fade-in py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 border-b border-slate-200 pb-8 gap-6">
+            <div>
+                <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Resume</h1>
+                <p class="text-lg text-slate-600">Experience, education, and technical certifications.</p>
+            </div>
+            
+            <a href="${resumeUrl}" download class="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-700 transition-all shadow-md">
+                <i class="ph ph-download-simple text-xl"></i>
+                Download PDF
+            </a>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+            <div class="bg-slate-800 p-4 flex items-center justify-between text-white/70">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <span class="text-xs font-mono uppercase tracking-widest">Document_Preview.pdf</span>
+                <div class="w-10"></div>
+            </div>
+            
+            <div class="aspect-[1/1.414] w-full bg-slate-100">
+                <iframe 
+                    src="${resumeUrl}#toolbar=0" 
+                    class="w-full h-full border-none"
+                    title="Resume Preview">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                <h3 class="font-bold text-blue-900 mb-2">Looking for a specific format?</h3>
+                <p class="text-blue-800/80 text-sm">If you require a LaTeX source file or a Word document version, please reach out via the contact page.</p>
+            </div>
+            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <h3 class="font-bold text-slate-900 mb-2">Technical Summary</h3>
+                <p class="text-slate-600 text-sm">Includes detailed breakdown of leadership, work and volunteer experiences.</p>
+            </div>
+        </div>
+    </div>
+    `;
+        }
+
+        // Global function for copying email
+        function copyEmail() {
+            const textArea = document.createElement("textarea");
+            textArea.value = PERSONAL_INFO.email;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-text').innerText = "Email Copied!";
+                document.getElementById('copy-icon').className = "ph ph-check mr-3 text-2xl";
+                
+                setTimeout(() => {
+                    const copyTextEl = document.getElementById('copy-text');
+                    const copyIconEl = document.getElementById('copy-icon');
+                    if(copyTextEl && copyIconEl) {
+                        copyTextEl.innerText = "Copy Email Address";
+                        copyIconEl.className = "ph ph-copy mr-3 text-2xl";
+                    }
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function renderContent() {
+            const mainEl = document.getElementById('main-content');
+            
+            switch(currentPage) {
+                case 'home': mainEl.innerHTML = renderHome(); break;
+                case 'projects': mainEl.innerHTML = renderProjects(); break;
+                case 'leadership': mainEl.innerHTML = renderLeadership(); break;
+                case 'contact': mainEl.innerHTML = renderContact(); break;
+                case 'resume': mainEl.innerHTML = renderResume(); break;
+                default: mainEl.innerHTML = renderHome();
+            }
+        }
+
+        // Initialize App
+        renderNav();
+        renderContent();
+
+    </script>
+</body>
+</html>
