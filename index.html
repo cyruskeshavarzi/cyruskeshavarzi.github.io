@@ -3,14 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohammad-Reza Keshavarzi | Portfolio</title>
-    
+    <title>Cyrus Keshavarzi — Engineering Science @ U of T</title>
+    <meta name="description" content="Portfolio of Cyrus Keshavarzi, Engineering Science (Intended Aerospace) student at the University of Toronto.">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- Favicon: inline SVG (blue circle + CK). No external file needed. -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ccircle%20cx='50'%20cy='50'%20r='48'%20fill='%232563eb'/%3E%3Ctext%20x='50'%20y='50'%20dy='.35em'%20text-anchor='middle'%20font-family='Arial,Helvetica,sans-serif'%20font-weight='700'%20font-size='44'%20fill='%23ffffff'%3ECK%3C/text%3E%3C/svg%3E">
+
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
+
     <style>
         /* Custom animations */
         .fade-in {
@@ -20,17 +25,19 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        
+
         /* Ensure hiding works smoothly */
         .hidden { display: none !important; }
+
+        /* Hide scrollbar on horizontally scrollable nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 flex flex-col min-h-screen">
 
     <!-- NAVIGATION -->
     <div id="nav-container"></div>
-        </div>
-    </nav>
 
     <!-- MAIN CONTENT AREA -->
     <main id="main-content" class="flex-grow">
@@ -41,7 +48,7 @@
     <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800 mt-auto">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <p class="text-sm">
-                © <span id="current-year"></span> Mohammad-Reza Keshavarzi. All rights reserved.
+                © <span id="current-year"></span> Cyrus Keshavarzi. All rights reserved.
             </p>
             <p class="text-xs mt-2 text-slate-500">
                 Engineered for performance. Built with HTML, Tailwind CSS & Vanilla JS.
@@ -58,44 +65,53 @@
         // DATA: EDIT YOUR INFORMATION HERE
         // ==========================================
         const PERSONAL_INFO = {
-            name: "Mohammad-Reza Keshavarzi",
-            title: "Engineering Science Candidate | U of T",
+            name: "Cyrus Keshavarzi",
+            title: "Engineering Science — Intended Aerospace | U of T",
             tagline: "— Advancing the future of aerospace technology.",
-            about: "Passionate engineer dedicated to advancing aerospace technology. As an Engineering Science candidate for the University of Toronto, I leverage a foundation in complex, analytical problem-solving to thrive in both independent and multi-disciplinary environments. I focus on translating theoretical rigor into exceptional applications that solve the industry's toughest challenges. My skills are ready to contribute to high-stakes environments where innovation meets execution.",
+            about: "Engineering Science (Intended Aerospace) student at U of T with end-to-end project experience spanning CAD, mechanics, electronics, structures, control systems, and firmware. Built and tested a working RC aircraft from scratch, including a custom radio transmitter and IoT firmware. Seeking co-op, internship, or research positions.",
             email: "mohammadkeshavarzi709@gmail.com",
-            github: "https://github.com/mohammadkeshavarzi709-gif" // Update with your actual GitHub link
+            github: "https://github.com/cyruskeshavarzi",
+            linkedin: "https://linkedin.com/in/cyruskeshavarzi"
         };
 
         const SKILLS = [
             {
-                category: "Systems & Languages",
-                icon: '<i class="ph ph-cpu text-blue-600 text-2xl mb-2"></i>',
+                category: "Languages",
+                icon: '<i class="ph ph-code text-blue-600 text-2xl mb-2"></i>',
                 items: [
                     { name: "Java", desc: "Extensive experience in object-oriented programming, including developing 3D game engines from scratch." },
-                    { name: "Arduino C++", desc: "Proficient in firmware development for autonomous robotics and RC flight systems." }
+                    { name: "C++ / Arduino", desc: "Firmware development for autonomous robotics, RC flight systems, and custom radio transmitters." },
+                    { name: "C", desc: "Systems programming — memory management, pointers, and low-level data structures." },
+                    { name: "Python", desc: "General-purpose scripting and data analysis." },
+                    { name: "MATLAB", desc: "Live scripts for structural simulation and modelling — shear force and bending moment envelopes, iterative design optimization, numerical solutions to ordinary differential equations." }
                 ]
             },
             {
                 category: "Engineering Design (CAD/CAM)",
                 icon: '<i class="ph ph-pen-nib text-blue-600 text-2xl mb-2"></i>',
                 items: [
-                    { name: "Autodesk Fusion 360", desc: "Experienced in 3D modeling, mechanical assemblies, and designing for additive manufacturing (3D printing). Utilized these tools to design parts in robotics and personal projects." }
+                    { name: "Autodesk Fusion 360", desc: "3D modeling, mechanical assemblies, and designing for additive manufacturing (3D printing). Designed the Sabre Tiger airframe." },
+                    { name: "Onshape", desc: "Parametric 3D CAD for mechanical design and assemblies." },
+                    { name: "ESP32 / Microcontrollers", desc: "Wireless control firmware, IoT integration (Blynk), and custom radio transmitter development." }
                 ]
             },
             {
-                category: "Media & Computation",
-                icon: '<i class="ph ph-code text-blue-600 text-2xl mb-2"></i>',
+                category: "Tools & Platforms",
+                icon: '<i class="ph ph-wrench text-blue-600 text-2xl mb-2"></i>',
                 items: [
-                    { name: "Creative & Corporate Suites", desc: "Proficient in Adobe Creative Cloud (Video/Photo) and Microsoft Office Suite (Word, Excel, Outlook). Very familiar with these programs in corporate environments." }
+                    { name: "GitHub", desc: "Version control and hosting for personal projects and this portfolio." },
+                    { name: "VS Code / Eclipse", desc: "Primary IDEs for Java, C++, and Python development." },
+                    { name: "Creative & Corporate Suites", desc: "Proficient in Adobe Creative Cloud (Video/Photo) and Microsoft Office Suite (Word, Excel, Outlook)." }
                 ]
             }
         ];
 
         const ACADEMICS = {
-            program: "Engineering Science Candidate | University of Toronto",
+            program: "Engineering Science — Intended Aerospace | University of Toronto",
             programDesc: "Selected for the prestigious foundational program with an intended focus in Aerospace Engineering. Future Bachelor of Applied Science (BASc).",
             highlights: [
-                "Impeccable learning skills with a 97% average in Grade 11 and 97.5% average in Grade 12 across AP Physics, AP English, Chemistry, and Advanced Functions.",
+                "Governor General's Academic Medal (Bronze) — awarded for highest academic standing in the graduating class, 2026.",
+                "97% average in Grade 11 and 97.5% average in Grade 12 across AP Physics, AP English, Chemistry, and Advanced Functions.",
                 "Waterloo Sir Isaac Newton Physics Exam: Certificate of Distinction.",
                 "Four-time Certificate of Merit recipient (Science, French, History, Biology) and constant Honor Roll status."
             ]
@@ -108,60 +124,96 @@
         ];
 
         // ==========================================
-        // PROJECTS & MEDIA 
-        // Swap the 'url' strings below with your direct .mp4 and .jpg links!
+        // PROJECTS & MEDIA
+        // Swap the 'src' strings below with your direct .mp4 and .jpg links!
         // ==========================================
         const PROJECTS = [
             {
-                id: 1,
-                title: "McMaster Sumobot (Robotics)",
-                date: "October 2024 - January 2025",
-                hook: "Led a robotics team to 1st place at the McMaster Sumobot Competition, mentoring peers to defeat university-level teams.",
-                image: 'media/Sumobot.jpg',
+                id: 4,
+                title: "Matboard Bridge (Structural Design)",
+                date: "October 2026 - December 2026",
+                hook: "Designed, analyzed, and tested a matboard box-girder bridge in a team of 4, iterating through 7 designs to maximize second moment of area within a single sheet of matboard.",
+                image: 'media/Bridge.jpg',
                 sections: [
                     {
                         title: "The Challenge",
-                        items: [{ text: "Build a robot that can autonomously push another robot out of a ring using only basic sensors. Stay within the size limit while maintaining optimal weight distribution." }]
+                        items: [{ text: "Design and build a matboard box-girder bridge (1260 mm length, 1200 mm span) in a team of 4 to carry a 452 N train under the design brief's specified load case, using a single 813×1016 mm sheet of matboard." }]
                     },
                     {
-                        title: "The Tech",
+                        title: "The Process",
                         items: [
-                            { label: "Custom ESP32 PCB", text: "Implemented and soldered a custom PCB to ensure clean connections and minimize points of failure. Programmed the ‘search and destroy’ logic in Arduino (C++) and experimented with various search algorithms." },
-                            { label: "Advanced Algorithms", text: "Implemented random search algorithms to increase the chances of ambushing the opponent while conserving speed." },
-                            { label: "Line Sensors", text: "Integrated line sensor arrays to detect the edge of the ring and prevent the robot from driving out of bounds." }
+                            { label: "Analysis Script", text: "Wrote a MATLAB live script to simulate train position across the span and generate shear force and bending moment envelopes." },
+                            { label: "Design Iteration", text: "Iterated through 7 designs, varying girder height and using the parallel axis theorem to maximize the second moment of area within the material constraint." },
+                            { label: "Final Design", text: "Selected a design with h = 100 mm and I = 1.07×10⁶ mm⁴, with a minimum factor of safety of 2.69 and a predicted failure load of 609 N." },
+                            { label: "Construction", text: "Fabricated the box-girder sections from matboard and assembled the full 1200 mm span." }
                         ]
                     },
                     {
-                        title: "The Win",
-                        items: [{ label: "Victory", text: "Secured 1st place by prioritizing reliability and intelligence over brute force. While other robots relied on simple circling algorithms that often left them paralyzed, our robot actively sought out and neutralized targets with consistent efficiency." }]
-                    },
-                    {
-                        title: "Leadership",
+                        title: "The Result",
                         items: [
-                            { label: "Mentorship & Management", text: "Dedicated significant time to debugging another team’s code while ensuring every group member felt included and understood key object-oriented programming concepts in C++." },
-                            { label: "Effective Advertisement + Outcome", text: "Promoted our victory during the school’s club fair by demonstrating that students of any skill level can contribute to the team’s success. Attracted 20+ new members to the following season." }
+                            { label: "Testing Outcome", text: "The bridge ultimately failed at a splice joint due to adhesive deficiency at 133 N — below the predicted failure load." },
+                            { label: "Post-Test Analysis", text: "Documented design rationale, iterations, and post-test failure analysis in a full engineering design report, identifying the adhesive joint as the critical weak point rather than the girder section." }
                         ]
                     },
                     {
                         title: "Lessons Learned",
                         items: [
-                            { label: "Problem", text: "The robot struggled during direct, brute-force engagements." },
-                            { label: "Solution", text: "Optimized momentum by completely redesigning the firmware logic and reducing overcorrections in the trajectory." },
-                            { label: "Problem", text: "Limited detection range caused tracking failures when opponents left the sensor field." },
-                            { label: "Solution", text: "Upgraded to HC-SR04 ultrasonic sensors for new bots, extending detection range up to 140 cm with minimal impact on algorithmic cycle speed." }
+                            { label: "Problem", text: "The bridge failed at a splice joint at 133 N compared to the 609 N predicted failure load." },
+                            { label: "Cause", text: "Adhesive deficiency at the splice joint — the joint was not a modeled failure mode in the structural analysis." },
+                            { label: "Takeaway", text: "Analytical predictions are only as good as the failure modes you account for; connections and joints require the same scrutiny as the primary structure." }
                         ]
                     }
                 ],
-                technologies: ["Custom ESP32 PCB", "Arduino (C++)", "Algorithms", "Line Sensors", "HC-SR04"],
+                technologies: ["MATLAB", "Structural Analysis", "Parallel Axis Theorem", "Shear & Bending Moment Diagrams", "Failure Mode Analysis"],
                 media: [
-                    { type: 'image', src: 'media/Sumobot.jpg', alt: 'Sumobot Action Shot' },
-                    { type: 'image', src: 'media/SumoWall.jpg', alt: 'Sumobot Award Shot' }
+                    { type: 'image', src: 'media/Splice.png', alt: 'Failure' },
+                    { type: 'image', src: 'media/Larp.jpg', alt: 'Hardhats' },
+                    { type: 'image', src: 'media/Bridge.jpg', alt: 'Matboard Bridge' }
+                ]
+            },
+            {
+                id: 5,
+                title: "Retro Racing (Scratch-Designed 3D Car Physics Simulator)",
+                date: "May 2026 - June 2026",
+                hook: "Refactored a custom Java game engine into a 3D car physics simulator — delivering realistic vehicle dynamics and a significant rendering performance boost.",
+                sections: [
+                    {
+                        title: "The Challenge",
+                        items: [{ text: "Redesign and refactor an old, incomplete Java game engine into a full 3D car physics simulator — a thorough final product with realistic vehicle behavior." }]
+                    },
+                    {
+                        title: "The Tech",
+                        items: [
+                            { label: "Collaboration", text: "Partnered with a classmate on brainstorming, AI research, UML diagramming, and task allocation along a shared timeline." },
+                            { label: "Architecture & Rendering", text: "Led the OOP design, GUI, and rendering pipeline refactor — boosting software rendering performance by fixing memory leaks, algorithmic inefficiencies, and additional optimizations." },
+                            { label: "Physics Simulation", text: "Simulated real-world vehicle dynamics — the dynamic power capability of brakes and engine as a function of speed — necessitating careful work with extreme numeric values." }
+                        ]
+                    },
+                    {
+                        title: "The Win",
+                        items: [
+                            { label: "Delivered Product", text: "Produced a complete, polished 3D car physics simulator with realistic driving dynamics and improved rendering performance over the predecessor engine." }
+                        ]
+                    },
+                    {
+                        title: "Lessons Learned",
+                        items: [
+                            { label: "Problem", text: "Extreme numeric values in the simulation — engine and brake forces at speed — threatened numerical stability." },
+                            { label: "Solution", text: "Careful value handling and boundary clamping kept the simulation stable." },
+                            { label: "Problem", text: "Memory leaks and algorithmic inefficiencies limited rendering performance." },
+                            { label: "Solution", text: "Fixed memory leaks, refactored hot loops, and added targeted optimizations." }
+                        ]
+                    }
+                ],
+                technologies: ["Java", "OOP", "UML", "Physics Simulation", "Software Rendering", "Performance Optimization"],
+                media: [
+                    { type: 'image', src: 'media/Mainmenu.jpg', alt: 'retro' }
                 ]
             },
             {
                 id: 2,
                 title: "Sabre Tiger Mark I (Scratch Designed 3-Channel RC Airplane)",
-                date: "May 2025 - June 2025",
+                date: "May 2025 - June 2026",
                 hook: "Engineered an RC plane from the ground up, integrating aerodynamics, propulsion, and structural integrity.",
                 sections: [
                     {
@@ -171,10 +223,11 @@
                     {
                         title: "The Tech",
                         items: [
-                            { label: "Airframe Design", text: "Developed and iterated airframe concepts in Autodesk Fusion360, completing two major redesigns before finalizing the design." },
+                            { label: "Airframe Design", text: "Developed and iterated airframe concepts in Autodesk Fusion 360, completing two major redesigns before finalizing the design." },
                             { label: "Construction", text: "Built the airframe from lightweight expanded polystyrene (EPS) foam and created flexible joints using hot glue to accommodate the stiff materials." },
                             { label: "Microcontroller Programming", text: "Programmed the ESP32 microcontroller using Arduino (C++) and experimented with an autopilot failsafe to activate in case of connection loss." },
                             { label: "Remote Control", text: "Integrated the Blynk IoT application to control the plane wirelessly from a mobile device." },
+                            { label: "Custom Radio Transmitter", text: "Built a custom radio transmitter from scrap parts in under two weeks, turning an earlier project's failure into a working solution; rewrote firmware for both transmitter and aircraft, doubling the data poll rate to 50 Hz and extending range from 20 m to 200+ m." },
                             { label: "Control Surfaces", text: "Used microservos to manipulate the plane's control surfaces during flight." },
                             { label: "Power System", text: "Wired a 15C 2S lithium battery pack to power the A2212/13T brushless motor." }
                         ]
@@ -183,7 +236,7 @@
                         title: "The Win",
                         items: [
                             { label: "Successful Engineering Iteration", text: "Completed my first full engineering cycle from concept to final product, fulfilling a childhood dream of building a functional aircraft." },
-                            { label: "Functional Final Product", text: "Delivered a trainer-style RC airplane capable of flight, unfortunately, without a sufficiently large propeller to harness the brushless motor's torque. (Flight becomes possible at approximately v ≈ 17.3 km/h or 4.8 m/s based on lift equation calculations.)" }
+                            { label: "Functional Final Product", text: "Delivered a trainer-style RC airplane capable of flight. (Flight becomes possible at approximately v ≈ 17.3 km/h or 4.8 m/s based on lift equation calculations.)" }
                         ]
                     },
                     {
@@ -207,21 +260,114 @@
                             { label: "Problem", text: "School network restrictions blocked wireless connectivity with the ESP32." },
                             { label: "Solution", text: "Switched to a cellular hotspot network." },
                             { label: "Secondary Benefits & Drawbacks", text: "Enabled connectivity anywhere, but reduced operational range." },
-                            { label: "Problem", text: "The unregulated 5V+ output from the ESC's battery eliminator circuit dipped under motor load." },
-                            { label: "Solution", text: "Powered the ESP32 with a separate battery circuit." },
-                            { label: "Future Solution", text: "Plan to add a 20V 1000μF electrolytic capacitor to store energy and compensate for sudden current dips when the motor draws power." },
-                            { label: "Secondary Benefits", text: "Eliminating the 4 AA batteries further reduces overall weight." }
+                            { label: "Problem", text: "The separate 4xAA battery pack powering the ESP32 adds too much extra weight." },
+                            { label: "Solution", text: "Rewire circuit so ESC's 5V+ is filtered by the ESP32's regulator." },
+                            { label: "Secondary Benefits", text: "Eliminating the 4 AA batteries further reduces overall weight." },
+                            { label: "Problem", text: "A test flight ended in a crash, revealing stall behavior and the aerodynamic limits of the flat-wing design." },
+                            { label: "Solution", text: "Analyzed the crash to understand stall and the purpose of an aerofoil versus flat wings; rebuilt the airframe with struts after a wing was torn off, returning the aircraft to flight readiness. Future iterations will implement aerofoil wings." }
                         ]
                     }
                 ],
-                technologies: ["Autodesk Fusion360", "Arduino (C++)", "ESP32", "Blynk IoT", "Brushless Motor"],
+                technologies: ["Autodesk Fusion 360", "Arduino (C++)", "ESP32", "Blynk IoT", "Brushless Motor"],
                 links: [
                     { label: "Sabre Tiger Tech Report", url: "https://docs.google.com/document/d/10mjxNSX1ystR4OODXDODiJb3i7QXSpvc/edit?usp=sharing&ouid=111407515751447943035&rtpof=true&sd=true" }
                 ],
                 media: [
                     { type: 'video', src: 'media/Plane.mp4', alt: 'Sabre Tiger Video' },
                     { type: 'image', src: 'media/SabreTigerDrawing.jpg', alt: 'Sabre Tiger Airframe' },
-                    { type: 'image', src: 'media/SidePlane.jpg', alt: 'Sabre Tiger Side' }
+                    { type: 'image', src: 'media/SidePlane.jpg', alt: 'Sabre Tiger Side' },
+                    { type: 'image', src: 'media/Transmitter.jpg', alt: 'Tiger Transmitter' },
+                    { type: 'image', src: 'media/Strut.jpg', alt: 'Reinforcements' }
+                ]
+            },
+            {
+                id: 6,
+                title: "2026 UTRA & YURS Sumobot Competitions",
+                date: "January 2026 - March 2026",
+                hook: "Stepped into a struggling robotics team two weeks before competition — led the redesign, fielded a functional sumobot, and set direction for the club's next cycle.",
+                sections: [
+                    {
+                        title: "The Challenge",
+                        items: [{ text: "Step into a struggling sumobot team with two weeks before the competition — reallocate roles, restore direction, and field a functional robot." }]
+                    },
+                    {
+                        title: "The Tech",
+                        items: [
+                            { label: "Design & Direction", text: "Reallocated roles and gave the group clear direction to raise morale and get the project moving." },
+                            { label: "Electronics & Control", text: "Focused on electronics, circuit design, and control systems — designed a proportional controller and search algorithm that proved effective in trial matches against other teams." }
+                        ]
+                    },
+                    {
+                        title: "The Win",
+                        items: [
+                            { label: "Functional Robot", text: "Created a functional robot that gave the team a chance to compete at both the UTRA and YURS competitions." }
+                        ]
+                    },
+                    {
+                        title: "Leadership",
+                        items: [
+                            { label: "Robotics Co-President", text: "Led a full debrief meeting — sketched a new design with active input from members, drew inspiration from the competitors we faced, and committed to the full design cycle for the club's future." }
+                        ]
+                    },
+                    {
+                        title: "Lessons Learned",
+                        items: [
+                            { label: "Problem", text: "Sensor issues frustrated performance at both competitions." },
+                            { label: "Solution", text: "Focused on analyzing engagements for future improvement and created a plan for the club's future." }
+                        ]
+                    }
+                ],
+                technologies: ["Robotics", "Circuit Design", "Control Systems", "Proportional Controller", "Search Algorithm"],
+                media: [
+                    { type: 'image', src: 'media/David.jpg', alt: 'David' },
+                    { type: 'image', src: 'media/Prototype.jpg', alt: 'Prototype' },
+                    { type: 'image', src: 'media/CAD.png', alt: 'CAD' },
+                ]
+            },
+            {
+                id: 1,
+                title: "McMaster Sumobot (Robotics)",
+                date: "October 2024 - January 2025",
+                hook: "Competed with a team at the McMaster Sumobot Competition, placing 1st.",
+                image: 'media/Sumobot.jpg',
+                sections: [
+                    {
+                        title: "The Challenge",
+                        items: [{ text: "Build a robot that can autonomously push another robot out of a ring using only basic sensors. Stay within the size limit while maintaining optimal weight distribution." }]
+                    },
+                    {
+                        title: "The Tech",
+                        items: [
+                            { label: "Custom ESP32 PCB", text: "Implemented and soldered a custom PCB to ensure clean connections and minimize points of failure. Programmed the 'search and destroy' logic in Arduino (C++) and experimented with various search algorithms." },
+                            { label: "Advanced Algorithms", text: "Implemented random search algorithms to increase the chances of ambushing the opponent while conserving speed." },
+                            { label: "Line Sensors", text: "Integrated line sensor arrays to detect the edge of the ring and prevent the robot from driving out of bounds." }
+                        ]
+                    },
+                    {
+                        title: "The Win",
+                        items: [{ label: "Result", text: "Placed 1st in the competition. Our robot used a search-and-engage strategy rather than simple circling, which held up well in the ring." }]
+                    },
+                    {
+                        title: "Leadership",
+                        items: [
+                            { label: "Mentorship & Management", text: "Dedicated significant time to debugging another team's code while ensuring every group member felt included and understood key object-oriented programming concepts in C++." },
+                            { label: "Effective Advertisement + Outcome", text: "Promoted the team during the school's club fair by demonstrating that students of any skill level can contribute. Attracted 20+ new members to the following season." }
+                        ]
+                    },
+                    {
+                        title: "Lessons Learned",
+                        items: [
+                            { label: "Problem", text: "The robot struggled during direct, brute-force engagements." },
+                            { label: "Solution", text: "Optimized momentum by completely redesigning the firmware logic and reducing overcorrections in the trajectory." },
+                            { label: "Problem", text: "Limited detection range caused tracking failures when opponents left the sensor field." },
+                            { label: "Solution", text: "Upgraded to HC-SR04 ultrasonic sensors for new bots, extending detection range up to 140 cm with minimal impact on algorithmic cycle speed." }
+                        ]
+                    }
+                ],
+                technologies: ["Custom ESP32 PCB", "Arduino (C++)", "Algorithms", "Line Sensors", "HC-SR04"],
+                media: [
+                    { type: 'image', src: 'media/Sumobot.jpg', alt: 'Sumobot Action Shot' },
+                    { type: 'image', src: 'media/SumoWall.jpg', alt: 'Sumobot Award Shot' }
                 ]
             },
             {
@@ -271,7 +417,7 @@
                     { type: 'image', src: 'media/LinAlg.gif', alt: 'abstractImage' },
                     { type: 'image', src: 'media/Code.png?auto=format&fit=crop&q=80&w=800', alt: 'code' }
                 ]
-            } 
+            }
         ];
 
         const LEADERSHIP_HOOKS = [
@@ -289,10 +435,87 @@
             }
         ];
 
-/*The Execution:
-*/
+        // ==========================================
+        // AWARDS
+        // ==========================================
+        const AWARDS = [
+            {
+                id: 0,
+                title: "Governor General's Academic Medal (Bronze)",
+                issuer: "Governor General of Canada",
+                date: "June 2026",
+                category: "Academic",
+                description: "Awarded for highest academic standing in the graduating class, 2026."
+            },
+            {
+                id: 1,
+                title: "Minister's Certificate of Recognition for Community Involvement — Silver",
+                issuer: "Ontario Ministry of Education",
+                date: "June 2026",
+                category: "Community",
+                description: "Recognizes outstanding civic responsibility, demonstrated through the completion of 100–199 community involvement hours."
+            },
+            {
+                id: 2,
+                title: "Skills Ontario Competition — VEX V5 Robotics, 3rd Place",
+                issuer: "Ontario Skills",
+                date: "May 2026",
+                category: "Robotics",
+                description: "As a mechanical engineer, contributed to a 3rd-place finish — supporting last-minute optimization, pit operations, strategy, and diagnosing mechanical issues under tight match conditions."
+            },
+            {
+                id: 3,
+                title: "YRSC VEX V5 Robotics — 2nd Place",
+                issuer: "York Region District School Board",
+                date: "March 2026",
+                category: "Robotics",
+                description: "Helped achieve a second-place finish as a mechanical engineer — identifying mechanical issues in the field and assisting with assembly, pit operations, and game strategy."
+            },
+            {
+                id: 4,
+                title: "Sir Isaac Newton (SIN) Physics Exam — Certificate of Distinction",
+                issuer: "University of Waterloo",
+                date: "June 2025",
+                category: "Academic",
+                description: "Earned a Certificate of Distinction on the 2025 SIN Physics Exam, placing 5th out of 25 contestants at Thornhill Secondary School."
+            },
+            {
+                id: 5,
+                title: "YRSC TV & Video Production — 3rd Place",
+                issuer: "York Region Skills Competition",
+                date: "March 2025",
+                category: "Media",
+                description: "Co-planned and created a corporate video in a tight timeline; led video editing and most of the filming — achieving 3rd place for Thornhill."
+            },
+            {
+                id: 6,
+                title: "McMaster Sumobot Beginner — 1st Place",
+                issuer: "McMaster Sumobot",
+                date: "January 2025",
+                category: "Robotics",
+                description: "Led a team and mentored another at Thornhill Robotics to first and third place against university teams at the 2025 McMaster Sumobot Beginner Competition."
+            }
+        ];
 
         const LEADERSHIP_COMMUNITY = [
+            {
+                id: 0,
+                role: "General Member — Thrust and Chamber Assembly",
+                organization: "University of Toronto Aerospace Team (UTAT)",
+                date: "October 2026 – Present",
+                description: `
+<strong>The Role:</strong>
+Contributed to the Thrust and Chamber Assembly sub-team on thermal barrier coating research, working alongside a small cohort of new recruits within UTAT's propulsion division.
+
+<strong>The Execution:</strong>
+• <strong>Research:</strong> Investigated thermal barrier coatings for the thrust and chamber assembly, reviewing candidate materials and their thermal properties.
+• <strong>Team Collaboration:</strong> Prepared and presented research findings as a team, contributing to design discussions and decisions.
+• <strong>Outreach:</strong> Volunteered at Fall Campus Day 2026, speaking with dozens of prospective high school students about aerospace engineering at U of T.
+
+<strong>Outcome & Impact:</strong>
+• <strong>Research Contribution:</strong> Delivered coating research findings to the sub-team, contributing to design discussions on coating selection.
+• <strong>Community Engagement:</strong> Represented UTAT to prospective students, helping them understand the team's work and how to get involved.`
+            },
             {
                 id: 1,
                 role: "Receptionist",
@@ -303,7 +526,7 @@
 Provided operational and administrative support in a high-volume clinical environment during the summers of 2024 and 2025. Focused on navigating fast-paced professional workflows, patient data management, and maintaining medical record integrity.
 
 <strong>The Execution:</strong>
-• <strong>Information Management:</strong> Administered sensitive patient records using TelusHealth PS Suite EMR, ensuring data was organized and accessible for medical staff.
+• <strong>Information Management:</strong> Administered sensitive patient records using TELUS Health PS Suite EMR, ensuring data was organized and accessible for medical staff.
 • <strong>Clinical Support:</strong> Performed preliminary patient documentation, including accurate height and weight measurements, to assist in initial clinical consultations.
 • <strong>Multilingual Communication:</strong> Acted as the primary point of contact for patient inquiries, using multiple languages to provide clarity and empathy to a diverse demographic.
 • <strong>Operational Efficiency:</strong> Streamlined the intake process to reduce wait times and ensure smooth transitions between waiting areas and practitioner offices.
@@ -347,7 +570,7 @@ Served as a student leader within the school community, focusing on large-scale 
 
 <strong>Thornhill S.S. Prefect League:</strong>
 • <strong>House Captain:</strong> Appointed in recognition of leadership within the Prefect League to oversee student initiatives.
-• <strong>Event Coordination:</strong> Coordinated major events, including Graduation, Movie Nights, and Parents’ Nights, ensuring successful execution and student engagement.
+• <strong>Event Coordination:</strong> Coordinated major events, including Graduation, Movie Nights, and Parents' Nights, ensuring successful execution and student engagement.
 
 <strong>Open House Keynote Speaker:</strong>
 • <strong>Academic Representation:</strong> Personally selected by staff to deliver a speech representing academic excellence to the school community.
@@ -359,11 +582,11 @@ Served as a student leader within the school community, focusing on large-scale 
             {
                 id: 4,
                 role: "Music & Arts",
-                organization: "Thornhill Secondary School, Humber College, Independant Pursuits",
+                organization: "Thornhill Secondary School, Humber College, Independent Pursuits",
                 date: "",
                 description:`
 <strong>Music & Fine Arts:</strong>
-• <strong>Royal Conservatory of Music:</strong> Earned First Class Honors in Grade 8 Practical Piano and First Class Honors with Distinction in Grade 8 Music Theory, representing eight years of dedicated study.
+• <strong>Royal Conservatory of Music:</strong> Earned First Class Honours in Grade 8 Practical Piano and First Class Honours with Distinction in Grade 8 Music Theory, representing eight years of dedicated study.
 • <strong>Ceremonial Performance:</strong> Proposed and performed a diverse repertoire (Classical and J-Pop) for the 2025 Graduation, Spring Concert, and Junior Awards.
 • <strong>Solo Composition:</strong> Awarded the 2019 George Durning Award for piano solo composition at the New Glasgow Music Festival.
 
@@ -378,25 +601,25 @@ Served as a student leader within the school community, focusing on large-scale 
                 description:`
 <strong>Academic Distinctions & Mentorship:</strong>
 • <strong>Waterloo SIN Physics Exam:</strong> Earned a Certificate of Distinction in the 2025 Sir Isaac Newton Physics Exam, placing 5th among contestants at Thornhill Secondary School.
-• <strong>Peer Tutoring:</strong> Tutored Persian ESL students in Farsi, translating complex Math and Science concepts to raise a student’s grade from the low 70s to high 80s.`
+• <strong>Peer Tutoring:</strong> Tutored Persian ESL students in Farsi, translating complex Math and Science concepts to raise a student's grade from the low 70s to high 80s.`
             },
             {
                 id: 6,
                 role: "Athletics & Personal Discipline",
-                organization: "Thornhill Secondary School & Independant Pursuits",
+                organization: "Thornhill Secondary School & Independent Pursuits",
                 date: "",
                 description:`
 <strong>Athletics & Personal Discipline:</strong>
 • <strong>Personal Fitness:</strong> Maintained a dedicated regimen of running and weightlifting since age 12, fostering discipline and time-management skills alongside a rigorous academic workload.
 • <strong>Senior Badminton Team:</strong> Competed in a full season of tournament play, focusing on doubles strategy, on-court communication, and sportsmanship.
 • <strong>Volleyball Intramurals:</strong> Participated in team-based athletics to build self-confidence and strengthen social networks through shared fitness goals.`
-            },   
+            },
         ];
 
         // ==========================================
         // APP STATE & ROUTING LOGIC
         // ==========================================
-        
+
         let currentPage = 'home';
         let isMenuOpen = false;
 
@@ -404,6 +627,7 @@ Served as a student leader within the school community, focusing on large-scale 
             { id: 'home', label: 'Home' },
             { id: 'projects', label: 'Projects' },
             { id: 'leadership', label: 'Leadership & Community' },
+            { id: 'awards', label: 'Awards' },
             { id: 'contact', label: 'Contact' },
             { id: 'resume', label: 'Resume' }
         ];
@@ -411,25 +635,36 @@ Served as a student leader within the school community, focusing on large-scale 
         function renderNav() {
     const navHtml = `
         <div class="fixed top-6 w-full flex justify-center z-50 px-4 pointer-events-none">
-            <nav class="bg-white/80 backdrop-blur-md border border-slate-200/50 shadow-lg rounded-full pointer-events-auto transition-all duration-300">
-                <div class="flex items-center px-2 py-2 sm:px-4 sm:py-2 gap-1 sm:gap-2">
-                    
+            <nav class="bg-white/80 backdrop-blur-md border border-slate-200/50 shadow-lg rounded-full pointer-events-auto transition-all duration-300 max-w-full">
+                <div class="flex items-center px-2 py-2 sm:px-4 sm:py-2 gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+
                     <div class="flex-shrink-0 cursor-pointer flex items-center justify-center w-10 h-10 bg-blue-600 text-white rounded-full font-bold text-xs shadow-md mr-2" onclick="navigateTo('home')">
-                        MRK
+                        CK
                     </div>
-                    
+
                     ${pages.map(page => `
                         <button
                           onclick="navigateTo('${page.id}')"
-                          class="px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                            currentPage === page.id 
-                            ? 'bg-blue-600 text-white shadow-md' 
+                          class="px-4 py-2 rounded-full text-sm font-medium transition-all shrink-0 ${
+                            currentPage === page.id
+                            ? 'bg-blue-600 text-white shadow-md'
                             : 'text-slate-600 hover:bg-slate-100 hover:text-blue-600'
                           }"
                         >
                           ${page.label === 'Leadership & Community' ? 'Leadership' : page.label}
                         </button>
                     `).join('')}
+
+                    <a
+                      href="${PERSONAL_INFO.linkedin}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      title="LinkedIn"
+                      class="ml-1 flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-full text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-all"
+                    >
+                      <i class="ph ph-linkedin-logo text-xl"></i>
+                    </a>
                 </div>
             </nav>
         </div>
@@ -458,11 +693,11 @@ Served as a student leader within the school community, focusing on large-scale 
             return `
             <div class="fade-in">
                 <section class="relative min-h-[85vh] flex items-center overflow-hidden bg-slate-900">
-                    
+
                     <div class="absolute inset-0 z-0">
-                        <img 
-                            src="media/Gears.jpg" 
-                            alt="Background" 
+                        <img
+                            src="media/Gears.jpg"
+                            alt="Background"
                             class="w-full h-full object-cover opacity-50"
                         />
                         <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent"></div>
@@ -487,7 +722,7 @@ Served as a student leader within the school community, focusing on large-scale 
                 <section class="bg-white py-20 border-t border-slate-200">
                     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                            
+
                             <!-- Left Col -->
                             <div>
                                 <div class="flex items-center gap-3 mb-8">
@@ -506,6 +741,11 @@ Served as a student leader within the school community, focusing on large-scale 
                                                 <p class="text-slate-700 text-sm leading-relaxed">${highlight}</p>
                                             </div>
                                         `).join('')}
+                                    </div>
+                                    <div class="mt-6 pt-4 border-t border-slate-200">
+                                        <button onclick="navigateTo('awards')" class="text-blue-600 font-medium text-sm hover:text-blue-800 transition-colors inline-flex items-center gap-1">
+                                            View All Awards <i class="ph ph-caret-right text-base"></i>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -531,7 +771,7 @@ Served as a student leader within the school community, focusing on large-scale 
                                             </div>
                                         </div>
                                     `).join('')}
-                                    
+
                                     <!-- Languages -->
                                     <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                                         <i class="ph ph-globe text-blue-600 text-2xl mb-2"></i>
@@ -567,12 +807,12 @@ Served as a student leader within the school community, focusing on large-scale 
                                 View Full Details <i class="ph ph-caret-right text-xl ml-1"></i>
                             </button>
                         </div>
-                        
+
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                             ${PROJECTS.map(project => {
-                                const coverMedia = project.media.find(m => m.type === 'image');
-                                const imgHtml = coverMedia 
-                                    ? `<div class="h-48 overflow-hidden bg-slate-100"><img src="${coverMedia.src}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>` 
+                                const coverMedia = project.media && project.media.find(m => m.type === 'image');
+                                const imgHtml = coverMedia
+                                    ? `<div class="h-48 overflow-hidden bg-slate-100"><img src="${coverMedia.src}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>`
                                     : '';
                                 return `
                                 <div class="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow overflow-hidden group">
@@ -607,7 +847,7 @@ Served as a student leader within the school community, focusing on large-scale 
                                 View Full History <i class="ph ph-caret-right text-xl ml-1"></i>
                             </button>
                         </div>
-                        
+
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                             ${LEADERSHIP_HOOKS.map(item => `
                                 <div class="bg-slate-50 rounded-xl border border-slate-200 shadow-sm flex flex-col h-full hover:shadow-md transition-shadow overflow-hidden group">
@@ -645,7 +885,7 @@ Served as a student leader within the school community, focusing on large-scale 
                                 <h2 class="text-2xl md:text-3xl font-bold text-slate-900 leading-tight mb-3 sm:mb-0 pr-4">${project.title}</h2>
                                 <span class="text-sm font-semibold text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full shrink-0">${project.date}</span>
                             </div>
-                            
+
                             <div class="flex flex-col lg:flex-row gap-10">
                                 <!-- Text Breakdown Column -->
                                 <div class="lg:w-2/3">
@@ -690,10 +930,10 @@ Served as a student leader within the school community, focusing on large-scale 
 
                                 <!-- Media Column -->
                                 <div class="lg:w-1/3 space-y-6">
-                                    ${project.media ? project.media.map(m => `
+                                    ${project.media && project.media.length > 0 ? project.media.map(m => `
                                         <div class="rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 flex items-center justify-center relative group">
-                                            ${m.type === 'video' 
-                                                ? `<video src="${m.src}" autoplay loop muted playsinline class="w-full h-auto object-cover"></video>` 
+                                            ${m.type === 'video'
+                                                ? `<video src="${m.src}" autoplay loop muted playsinline class="w-full h-auto object-cover"></video>`
                                                 : `<img src="${m.src}" alt="${m.alt}" class="w-full h-auto object-cover hover:scale-105 transition-transform duration-500" />`
                                             }
                                             <div class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none p-4 text-center">
@@ -721,7 +961,7 @@ Served as a student leader within the school community, focusing on large-scale 
                 <div class="space-y-12">
                     ${LEADERSHIP_COMMUNITY.map((item) => `
                         <div class="group relative grid grid-cols-1 md:grid-cols-[180px_1fr] gap-4 md:gap-12">
-                            
+
                             <div class="flex md:block items-center gap-3">
                                 <span class="text-sm font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full md:bg-transparent md:px-0 md:py-0">
                                     ${item.date}
@@ -772,6 +1012,43 @@ Served as a student leader within the school community, focusing on large-scale 
             `;
         }
 
+        function renderAwards() {
+            return `
+            <div class="fade-in py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-16 border-b border-slate-200 pb-10">
+                    <h1 class="text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">Awards & Honours</h1>
+                    <p class="text-lg text-slate-600 max-w-3xl">Recognition from academic, robotics, media, and community competitions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    ${AWARDS.map(award => `
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col">
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full">${award.category}</span>
+                                <span class="text-sm font-medium text-slate-500">${award.date}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-1 leading-snug">${award.title}</h3>
+                            <p class="text-sm text-slate-500 font-medium mb-4">${award.issuer}</p>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-grow">${award.description}</p>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="mt-16 bg-slate-900 rounded-3xl p-8 md:p-12 text-center text-white overflow-hidden relative">
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-bold mb-4">Want the full list?</h3>
+                        <p class="text-slate-400 mb-8 max-w-xl mx-auto">All awards and recognitions are listed on my LinkedIn profile.</p>
+                        <a href="${PERSONAL_INFO.linkedin}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                            <i class="ph ph-linkedin-logo text-lg"></i>
+                            View on LinkedIn
+                        </a>
+                    </div>
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+            `;
+        }
+
         function renderContact() {
             return `
             <div class="fade-in min-h-[70vh] flex items-center justify-center py-20">
@@ -780,15 +1057,22 @@ Served as a student leader within the school community, focusing on large-scale 
                     <p class="text-lg text-slate-600 mb-12">
                         I am currently open to new opportunities and networking. Whether you have a question, a project proposition, or just want to connect, I'll try my best to get back to you!
                     </p>
-                    
-                    <button id="copy-btn" onclick="copyEmail()" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:text-lg transition-colors shadow-sm w-full sm:w-auto">
-                        <i class="ph ph-copy mr-3 text-2xl" id="copy-icon"></i>
-                        <span id="copy-text">Copy Email Address</span>
-                    </button>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button id="copy-btn" onclick="copyEmail()" class="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 md:text-lg transition-colors shadow-sm">
+                            <i class="ph ph-copy mr-3 text-2xl" id="copy-icon"></i>
+                            <span id="copy-text">Copy Email Address</span>
+                        </button>
+
+                        <a href="${PERSONAL_INFO.linkedin}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 px-8 py-4 text-base font-medium rounded-md text-slate-700 bg-white border border-slate-200 hover:border-slate-900 hover:bg-slate-50 md:text-lg transition-all shadow-sm">
+                            <i class="ph ph-linkedin-logo text-2xl"></i>
+                            LinkedIn
+                        </a>
+                    </div>
 
                     <div class="mt-12 pt-12 border-t border-slate-200">
                         <p class="text-slate-500 mb-6">You can also find my code repositories on GitHub:</p>
-                        <a href="${PERSONAL_INFO.github}" target="_blank" class="inline-flex items-center justify-center gap-3 p-4 border border-slate-200 rounded-lg hover:border-slate-900 hover:bg-slate-50 transition-all text-slate-700 font-medium">
+                        <a href="${PERSONAL_INFO.github}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-3 p-4 border border-slate-200 rounded-lg hover:border-slate-900 hover:bg-slate-50 transition-all text-slate-700 font-medium">
                             <i class="ph ph-github-logo text-2xl"></i>
                             View GitHub Profile
                         </a>
@@ -798,17 +1082,17 @@ Served as a student leader within the school community, focusing on large-scale 
             `;
         }
         function renderResume() {
-    // URL to your PDF file (e.g., 'media/Mohammad_Reza_Keshavarzi_Resume.pdf')
-    const resumeUrl = 'media/Mohammad-RezaKResume.pdf';
+    // URL to your PDF file (e.g., 'media/CyrusKeshavarzi_Resume.pdf')
+    const resumeUrl = 'media/CyrusKeshavarzi_Resume.pdf';
 
     return `
     <div class="fade-in py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 border-b border-slate-200 pb-8 gap-6">
             <div>
                 <h1 class="text-4xl font-extrabold text-slate-900 mb-2">Resume</h1>
-                <p class="text-lg text-slate-600">Experience, education, and technical certifications.</p>
+                <p class="text-lg text-slate-600">Experience, education, and technical skills.</p>
             </div>
-            
+
             <a href="${resumeUrl}" download class="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-700 transition-all shadow-md">
                 <i class="ph ph-download-simple text-xl"></i>
                 Download PDF
@@ -825,10 +1109,10 @@ Served as a student leader within the school community, focusing on large-scale 
                 <span class="text-xs font-mono uppercase tracking-widest">Document_Preview.pdf</span>
                 <div class="w-10"></div>
             </div>
-            
+
             <div class="aspect-[1/1.414] w-full bg-slate-100">
-                <iframe 
-                    src="${resumeUrl}#toolbar=0" 
+                <iframe
+                    src="${resumeUrl}#toolbar=0"
                     class="w-full h-full border-none"
                     title="Resume Preview">
                 </iframe>
@@ -859,7 +1143,7 @@ Served as a student leader within the school community, focusing on large-scale 
                 document.execCommand('copy');
                 document.getElementById('copy-text').innerText = "Email Copied!";
                 document.getElementById('copy-icon').className = "ph ph-check mr-3 text-2xl";
-                
+
                 setTimeout(() => {
                     const copyTextEl = document.getElementById('copy-text');
                     const copyIconEl = document.getElementById('copy-icon');
@@ -876,11 +1160,12 @@ Served as a student leader within the school community, focusing on large-scale 
 
         function renderContent() {
             const mainEl = document.getElementById('main-content');
-            
+
             switch(currentPage) {
                 case 'home': mainEl.innerHTML = renderHome(); break;
                 case 'projects': mainEl.innerHTML = renderProjects(); break;
                 case 'leadership': mainEl.innerHTML = renderLeadership(); break;
+                case 'awards': mainEl.innerHTML = renderAwards(); break;
                 case 'contact': mainEl.innerHTML = renderContact(); break;
                 case 'resume': mainEl.innerHTML = renderResume(); break;
                 default: mainEl.innerHTML = renderHome();
@@ -894,4 +1179,3 @@ Served as a student leader within the school community, focusing on large-scale 
     </script>
 </body>
 </html>
-
